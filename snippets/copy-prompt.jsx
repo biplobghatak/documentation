@@ -204,7 +204,7 @@ export const CopyPrompt = ({ app = "any" }) => {
           onClick={copy}
           aria-label="Copy configuration prompt"
           className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white"
-          style={{ backgroundColor: "#ec5a00" }}
+          style={{ backgroundColor: "#1E71FA" }}
         >
           {copied ? "Copied" : "Copy prompt"}
         </button>

@@ -3,17 +3,17 @@
   "name": "Spyro AI",
   "theme": "luma",
   "colors": {
-    "primary": "#ec5a00",
-    "light": "#ec5a00",
-    "dark": "#ec5a00"
+    "primary": "#1E71FA",
+    "light": "#1E71FA",
+    "dark": "#1E71FA"
   },
   "logo": {
-    "light": "https://media.brand.dev/f625a23d-23e8-420d-9098-0c12b8ef77be.svg",
-    "dark": "/images/spyro-logo-white.png"
+    "light": "/images/spyro-logo-blue.svg",
+    "dark": "/images/spyro-logo-white-blue.png"
   },
   "favicon": {
-    "light": "/images/android-chrome-512x512.png",
-    "dark": "/images/android-chrome-512x512.png"
+    "light": "/images/spyro-icon-blue-512.png",
+    "dark": "/images/spyro-icon-blue-512.png"
   },
   "navbar": {
     "primary": {
