@@ -1,6 +1,6 @@
 ---
 title: "Claude"
-description: "Connect Spyro AI to claude.ai and Claude Desktop as a custom connector, then ask about your rankings, audits and AI visibility in any chat."
+description: "Install Spyro AI from the Claude directory in claude.ai and Claude Desktop, then ask about your rankings, audits and AI visibility in any chat."
 icon: "/images/mcp/claude.png"
 canonical: "https://www.spyro.app/docs/product/mcp-claude"
 ---
@@ -9,30 +9,21 @@ import { CopyPrompt } from "/snippets/copy-prompt.jsx";
 <CopyPrompt app="claude" />
 
 
-Use Spyro AI inside Claude on the web and in Claude Desktop. Claude connects through a **custom connector** and signs in with your Spyro AI account, so you do not need a key.
+Use Spyro AI inside Claude on the web and in Claude Desktop. Spyro AI is listed in the [Claude connectors directory](https://claude.ai/directory/connectors/spyro-ai), and Claude signs in with your Spyro AI account, so you do not need a key.
 
 ## Before you start
 
 * You are an admin of a Spyro AI workspace on a plan that includes MCP. See [MCP server overview](/product/mcp-overview).
-* Your Claude plan allows custom connectors. Availability and limits depend on your Claude plan, so check Claude's settings if you do not see the option.
+* Your Claude plan allows connectors. Availability depends on your Claude plan and, on Team and Enterprise, on what your organization's owner allows.
 
 ## Connect
 
 <Steps>
-  <Step title="Open connectors">
-    In Claude, open **Customize → Connectors**, click **+ Add**, then **Add custom connector**.
+  <Step title="Open the Spyro AI listing">
+    Open [Spyro AI in the Claude directory](https://claude.ai/directory/connectors/spyro-ai), or search for **Spyro AI** in Claude's connectors directory under **Customize → Connectors**.
   </Step>
-  <Step title="Add the server">
-    Name it **Spyro AI** and paste the address:
-
-    ```text
-    https://mcp.spyro.app/mcp
-    ```
-
-    Leave the advanced OAuth client fields empty. Claude registers itself.
-  </Step>
-  <Step title="Sign in">
-    Click **Add**, then **Connect**. Sign in to Spyro AI, tick the workspaces Claude may use, choose **Read your data** or **Read and take actions**, and click **Allow**.
+  <Step title="Connect">
+    Click **Connect**. Sign in to Spyro AI, tick the workspaces Claude may use, choose **Read your data** or **Read and take actions**, and click **Allow**.
   </Step>
   <Step title="Turn it on in a chat">
     Start a chat and make sure the Spyro AI connector is enabled from the tools or connectors menu for that chat.
@@ -40,8 +31,18 @@ Use Spyro AI inside Claude on the web and in Claude Desktop. Claude connects thr
 </Steps>
 
 <Note>
-  **Team and Enterprise plans:** an owner first adds the connector in **Organization settings → Connectors** by choosing **Add → Custom → Web** and pasting the address. Members then open **Customize → Connectors** and click **Connect** to sign in themselves.
+  **Team and Enterprise plans:** if your organization only allows connectors an owner has approved, ask an owner to add Spyro AI in **Organization settings → Connectors**. Members then open **Customize → Connectors** and click **Connect** to sign in themselves.
 </Note>
+
+<Accordion title="Add it as a custom connector instead">
+  If the listing does not show for you, add the server by hand. In Claude, open **Customize → Connectors**, click **+ Add**, then **Add custom connector**. Name it **Spyro AI**, paste the address and leave the advanced OAuth client fields empty:
+
+  ```text
+  https://mcp.spyro.app/mcp
+  ```
+
+  Click **Add**, then **Connect**, and sign in as above. Claude's own guide: [Custom connectors](https://claude.com/docs/connectors/custom).
+</Accordion>
 
 ## Check that it works
 
@@ -58,16 +59,14 @@ Ask: *"Use Spyro AI to give me an overview of my workspace."* Claude should show
 
 * Choose **Read your data** unless you want Claude to make changes in Spyro AI.
 * If you connect several workspaces, Claude first calls `listWorkspaces`. Name the site in your prompt so it picks the right one.
-* Claude asks before using a tool. Every change also waits for you to confirm it in Spyro AI: open the link Claude shows, check the summary and click **Confirm**, then ask Claude to continue.
+* Claude asks before using a tool. A change in Spyro AI runs only after you allow that tool call in Claude, so read what Claude says it will change before you allow it.
 * To disconnect, remove the connector in Claude, and revoke the app in **Settings → MCP → Connected apps** in Spyro AI.
 
 ## If it fails
 
-* **Cannot connect or sign in loops:** remove the connector and add it again. Make sure the address has no extra characters.
+* **Cannot connect or sign in loops:** disconnect Spyro AI in **Customize → Connectors** and connect again.
 * **Workspace is greyed out on the approval screen:** you must be an admin, and the plan and subscription must be active.
 * Other errors: see [Troubleshooting](/product/mcp-troubleshooting).
-
-Claude's own guide: [Custom connectors](https://claude.com/docs/connectors/custom).
 
 ## Related
 
